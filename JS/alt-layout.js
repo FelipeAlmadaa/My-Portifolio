@@ -117,4 +117,18 @@
   const savedLang = localStorage.getItem('flog_lang') || 'en';
   applyLanguage(savedLang);
 
+  /* --- Scroll progress bar --- */
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const progress = document.createElement('div');
+    progress.className = 'scroll-progress';
+    document.body.appendChild(progress);
+    function updateProgress() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+    }
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+  }
+
 })();
