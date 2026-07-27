@@ -126,7 +126,7 @@ a {
 
 .pre-line.show {
   opacity: 1;
-  animation: typing 0.85s steps(40, end) forwards;
+  animation: typing 0.4s steps(40, end) forwards;
 }
 
 @keyframes typing {

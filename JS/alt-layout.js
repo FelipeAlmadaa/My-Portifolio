@@ -5,16 +5,16 @@
   /* Preloader: type out the fake test run, then slide the curtain up */
   const preloader = document.getElementById('preloader');
   const lines = document.querySelectorAll('.pre-line');
-  const delays = [100, 300, 500, 800, 1100]; // irregular timings for a realistic vibe
+  const delays = [50, 180, 310, 440, 570]; // irregular timings for a realistic vibe
 
   lines.forEach(function (line, i) {
-    setTimeout(function () { line.classList.add('show'); }, delays[i] || (150 * (i + 1)));
+    setTimeout(function () { line.classList.add('show'); }, delays[i] || (130 * (i + 1)));
   });
 
   setTimeout(function () {
     preloader.classList.add('done');
     setTimeout(function () { preloader.remove(); }, 300);
-  }, 1600);
+  }, 1300);
 
   /* Reveal-on-scroll */
   const observer = new IntersectionObserver(function (entries) {
