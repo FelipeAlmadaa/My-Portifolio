@@ -117,6 +117,22 @@
   const savedLang = localStorage.getItem('flog_lang') || 'en';
   applyLanguage(savedLang);
 
+  /* --- Sidebar + nav: highlight the section in view --- */
+  const navLinks = document.querySelectorAll('.side-btn[href^="#"], .site-nav a');
+  const sectionIds = ['top', 'about', 'skills', 'work', 'contact'];
+  function updateActiveSection() {
+    let current = 'top';
+    sectionIds.forEach(function (id) {
+      const el = id === 'top' ? null : document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) current = id;
+    });
+    navLinks.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  updateActiveSection();
+  window.addEventListener('scroll', updateActiveSection, { passive: true });
+
   /* --- Scroll progress bar --- */
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const progress = document.createElement('div');

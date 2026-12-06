@@ -10,13 +10,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
     rel="stylesheet" />
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8f04c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='4 17 10 11 4 5'></polyline><line x1='12' y1='19' x2='20' y2='19'></line></svg>">
   <script src="./JS/translations.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-  <link rel="stylesheet" href="./CSS/alt-layout.css" />
+  <link rel="stylesheet" href="./CSS/dashboard.css" />
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MMMK6KJNQC"></script>
@@ -52,56 +52,115 @@
     </div>
   </div>
 
-  <!-- Grain overlay -->
-  <div class="grain" aria-hidden="true"></div>
+  <!-- Topbar on the gradient -->
+  <div class="topbar">
+    <a class="pill pill-profile" href="#top">
+      <img src="./IMGS/eu3.jpg" alt="" />
+      <span>Felipe</span>
+    </a>
+    <a class="pill pill-mail" href="mailto:felipealmada1403@yahoo.com">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      <span>felipealmada1403@yahoo.com</span>
+    </a>
+  </div>
 
+  <div class="app">
+    <!-- Icon sidebar -->
+    <aside class="sidebar" aria-label="Sections">
+      <a class="side-btn active" href="#top" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></a>
+      <a class="side-btn" href="#about" title="About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+      <a class="side-btn" href="#skills" title="Skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></a>
+      <a class="side-btn" href="#work" title="Work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg></a>
+      <a class="side-btn" href="#contact" title="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+      <span class="side-sep"></span>
+      <a class="side-btn" href="https://github.com/FelipeAlmadaa" target="_blank" rel="noopener noreferrer" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+      <a class="side-btn" href="./FILES/Felipe Almada - Resume.pdf" download="Felipe_Almada_CV" title="CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
+    </aside>
+
+    <div class="app-main">
   <!-- Header -->
   <header class="site-header" id="siteHeader">
-    <a class="logo mono" href="#top">FA<span class="accent">.</span>LOG</a>
-    <nav class="site-nav mono">
+    <a class="logo" href="#top">felipe<span class="accent">.</span><small>almada</small></a>
+    <nav class="site-nav">
       <a href="#about" data-i18n="nav_about">about</a>
       <a href="#skills" data-i18n="nav_skills">skills</a>
       <a href="#work" data-i18n="nav_work">work</a>
       <a href="#contact" data-i18n="nav_contact">contact</a>
     </nav>
-    <div class="header-status mono">
+    <div class="header-status">
       <div class="lang-switch">
-        <span class="lang-btn active" data-lang="en">EN</span> | 
-        <span class="lang-btn" data-lang="pt">PT</span> | 
+        <span class="lang-btn active" data-lang="en">EN</span>
+        <span class="lang-btn" data-lang="pt">PT</span>
         <span class="lang-btn" data-lang="es">ES</span>
       </div>
-      <span class="pulse-dot"></span><span data-i18n="header_status">BUILD PASSING</span>
     </div>
   </header>
 
   <main id="top">
 
-    <!-- ══════════ HERO ══════════ -->
+    <!-- ══════════ HERO / DASHBOARD ══════════ -->
     <section class="hero">
-      <div class="hero-top reveal">
-        <p class="hero-kicker mono" data-i18n="hero_kicker">// QA AUTOMATION ENGINEER — SDET</p>
-        <div class="hero-meta mono">
-          <p><span class="pulse-dot"></span><span data-i18n="hero_avail">AVAILABLE FOR WORK</span></p>
-          <p data-i18n="hero_based">BASED IN BRAZIL — WORKING WORLDWIDE</p>
+      <div class="hero-head reveal">
+        <div>
+          <p class="hero-kicker" data-i18n="hero_kicker">// QA AUTOMATION ENGINEER — SDET</p>
+          <h1 class="hero-title"><span data-i18n="dash_hi">Hi, I'm</span> Felipe Almada<span class="cursor-block">▮</span></h1>
+        </div>
+        <div class="hero-meta">
+          <span class="chip chip-live"><span class="pulse-dot"></span><span data-i18n="hero_avail">AVAILABLE FOR WORK</span></span>
+          <span class="chip" data-i18n="hero_based">BASED IN BRAZIL — WORKING WORLDWIDE</span>
         </div>
       </div>
 
-      <h1 class="hero-title">
-        <span class="line reveal">FELIPE</span>
-        <span class="line line-indent reveal"><em>ALMADA</em><span class="cursor-block">▮</span></span>
-      </h1>
+      <div class="dash-grid">
+        <!-- Status card -->
+        <div class="card card-status reveal">
+          <div class="card-head">
+            <h3 data-i18n="dash_status">Status</h3>
+            <span class="chip chip-ok"><span class="pulse-dot"></span><span data-i18n="header_status">BUILD PASSING</span></span>
+          </div>
+          <p class="hero-manifesto" data-i18n="hero_manifesto">
+            Quality is the foundation of scalable and resilient software.
+            <strong>6+ years</strong> engineering <strong>test automation</strong>,
+            <strong>CI/CD</strong> pipelines and <strong>backend systems</strong> teams
+            trust in production.
+          </p>
+          <a class="btn-dark hero-cv" href="./FILES/Felipe Almada - Resume.pdf" download="Felipe_Almada_CV" data-i18n="hero_cv">DOWNLOAD CV ↓</a>
+        </div>
 
-      <div class="hero-center reveal">
-        <p class="hero-manifesto" data-i18n="hero_manifesto">
-          Quality is the foundation of scalable and resilient software.
-          <strong>6+ years</strong> engineering <strong>test automation</strong>,
-          <strong>CI/CD</strong> pipelines and <strong>backend systems</strong> teams
-          trust in production.
-        </p>
-        <a class="hero-cv" href="./FILES/Felipe Almada - Resume.pdf" download="Felipe_Almada_CV" data-i18n="hero_cv">DOWNLOAD CV ↓</a>
+        <!-- Projects overview: donut -->
+        <div class="card card-donut reveal">
+          <div class="card-head">
+            <h3 data-i18n="dash_overview">Projects overview</h3>
+            <a class="round-btn" href="#work" aria-label="Work">↗</a>
+          </div>
+          <div class="donut-wrap">
+            <svg class="donut" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="44" class="donut-track" pathLength="100"/>
+              <circle cx="60" cy="60" r="44" pathLength="100" class="donut-seg seg-a" style="--len:46;--off:0"/>
+              <circle cx="60" cy="60" r="44" pathLength="100" class="donut-seg seg-b" style="--len:46;--off:46"/>
+              <circle cx="60" cy="60" r="44" pathLength="100" class="donut-seg seg-c" style="--len:8;--off:92"/>
+            </svg>
+            <div class="donut-center"><strong>13</strong><span data-i18n="dash_total">projects</span></div>
+          </div>
+          <ul class="legend">
+            <li><i class="dot dot-a"></i><span data-i18n="dash_qa">QA &amp; Automation</span>: 6</li>
+            <li><i class="dot dot-b"></i><span data-i18n="dash_web">Web &amp; Backend</span>: 6</li>
+            <li><i class="dot dot-c"></i><span data-i18n="dash_game">Game</span>: 1</li>
+          </ul>
+        </div>
+
+        <!-- Stack focus: bars -->
+        <div class="card card-bars reveal">
+          <div class="card-head">
+            <h3 data-i18n="dash_stack">Stack focus</h3>
+            <a class="round-btn" href="#skills" aria-label="Skills">↗</a>
+          </div>
+          <div class="bar-row"><span>Test Automation</span><div class="bar"><i class="bar-purple" style="--w:92%"></i></div></div>
+          <div class="bar-row"><span>Backend · Python / Node</span><div class="bar"><i class="bar-red" style="--w:78%"></i></div></div>
+          <div class="bar-row"><span>CI/CD · DevOps</span><div class="bar"><i class="bar-cyan" style="--w:72%"></i></div></div>
+          <div class="bar-row"><span>Performance · K6</span><div class="bar"><i class="bar-orange" style="--w:64%"></i></div></div>
+        </div>
       </div>
-
-      <div class="scroll-hint mono" aria-hidden="true" data-i18n="scroll_hint">SCROLL ↓</div>
     </section>
 
     <!-- ══════════ MARQUEE ══════════ -->
@@ -122,7 +181,7 @@
     <section class="about" id="about">
       <div class="section-head reveal">
         <span class="section-index mono">01</span>
-        <h2 class="section-title" data-i18n="section_about">WHO<br /><em>I AM</em></h2>
+        <h2 class="section-title" data-i18n="section_about">Who <em>I am</em></h2>
       </div>
 
       <div class="about-grid">
@@ -166,6 +225,7 @@
 
       <!-- Education ledger -->
       <div class="ledger reveal">
+        <h3 class="ledger-head" data-i18n="sec_edu">Education</h3>
         <div class="ledger-row">
           <span class="ledger-index mono">E1</span>
           <span class="ledger-title" data-i18n="ed_sci">Science and Technology</span>
@@ -197,7 +257,7 @@
     <section class="skills" id="skills">
       <div class="section-head reveal">
         <span class="section-index mono">02</span>
-        <h2 class="section-title" data-i18n="section_skills">WHAT<br /><em>I RUN</em></h2>
+        <h2 class="section-title" data-i18n="section_skills">What <em>I run</em></h2>
       </div>
 
       <div class="skill-grid">
@@ -309,7 +369,7 @@
     <section class="work" id="work">
       <div class="section-head reveal">
         <span class="section-index mono">03</span>
-        <h2 class="section-title" data-i18n="section_work">SELECTED<br /><em>WORK</em></h2>
+        <h2 class="section-title" data-i18n="section_work">Selected <em>work</em></h2>
       </div>
 
       <div class="work-grid">        <a class="work-card reveal" href="https://github.com/FelipeAlmadaa/cypress-fintrack-qa-suite" target="_blank" rel="noopener noreferrer">
@@ -918,8 +978,7 @@
     <footer class="contact" id="contact">
       <p class="contact-kicker mono reveal" data-i18n="contact_kicker">// FINAL ASSERTION</p>
       <h2 class="contact-title reveal" data-i18n="contact_title">
-        <span class="line">LET'S SHIP</span>
-        <span class="line"><em>QUALITY</em><span class="cursor-block">▮</span></span>
+        Let's ship <em>quality</em>
       </h2>
 
       <a class="contact-email reveal" href="mailto:felipealmada1403@yahoo.com">felipealmada1403@yahoo.com</a>
@@ -974,6 +1033,8 @@
     </footer>
 
   </main>
+    </div>
+  </div>
 
   <script src="./JS/alt-layout.js"></script>
 </body>
