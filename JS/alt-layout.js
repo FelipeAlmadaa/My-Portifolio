@@ -143,33 +143,6 @@
     });
   }
 
-  /* --- Accent color picker --- */
-  const accentBtn = document.getElementById('accentBtn');
-  const accentMenu = document.getElementById('accentMenu');
-  const swatches = document.querySelectorAll('.swatch');
-  function markSwatch() {
-    const cur = document.documentElement.getAttribute('data-accent') || 'orange';
-    swatches.forEach(function (b) { b.classList.toggle('active', b.dataset.accent === cur); });
-  }
-  if (accentBtn && accentMenu) {
-    markSwatch();
-    accentBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      const open = accentMenu.classList.toggle('open');
-      accentBtn.setAttribute('aria-expanded', open);
-    });
-    swatches.forEach(function (b) {
-      b.addEventListener('click', function () {
-        document.documentElement.setAttribute('data-accent', b.dataset.accent);
-        try { localStorage.setItem('flog_accent', b.dataset.accent); } catch (e) {}
-        markSwatch();
-      });
-    });
-    document.addEventListener('click', function (e) {
-      if (!accentMenu.contains(e.target)) { accentMenu.classList.remove('open'); accentBtn.setAttribute('aria-expanded', 'false'); }
-    });
-  }
-
   /* --- Scroll progress bar --- */
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const progress = document.createElement('div');

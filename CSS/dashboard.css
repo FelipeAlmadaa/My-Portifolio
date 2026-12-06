@@ -13,7 +13,7 @@
   --card: #ffffff;
   --dark: #121216;
 
-  --orange: #f7931e;
+  --orange: #16a34a; /* accent */
   --blue: #2f9ff0;
   --purple: #8b1fe0;
   --red: #f0475e;
@@ -377,6 +377,7 @@ html[data-theme="dark"] {
   --panel: #0e0e12;
   --card: #17171c;
   --surface: #1d1d23;
+  --orange: #22c55e;
   --accent-soft: color-mix(in srgb, var(--orange) 16%, transparent);
   --donut-2: #e9e9ee;
   --donut-3: #6c6c78;
@@ -488,44 +489,3 @@ html[data-theme="dark"] .theme-toggle .ico-moon { display: none; }
 .exp-company { font-size: 13px; font-weight: 600; color: var(--muted); margin: 2px 0 6px; }
 .exp-desc { font-size: 14px; line-height: 1.6; color: var(--text-2); }
 
-/* ───────── Accent colors (picker) ───────── */
-html[data-accent="orange"] { --orange: #f7931e; }
-html[data-accent="blue"]   { --orange: #2f6bff; }
-html[data-accent="violet"] { --orange: #7c3aed; }
-html[data-accent="green"]  { --orange: #16a34a; }
-html[data-accent="lime"]   { --orange: #65a30d; }
-html[data-accent="teal"]   { --orange: #0d9488; }
-html[data-accent="pink"]   { --orange: #e11d74; }
-html[data-accent="red"]    { --orange: #ef4444; }
-html[data-accent="mono"]   { --orange: #15151a; }
-html[data-theme="dark"][data-accent="lime"]  { --orange: #a3e635; }
-html[data-theme="dark"][data-accent="blue"]  { --orange: #5b8cff; }
-html[data-theme="dark"][data-accent="violet"]{ --orange: #a78bfa; }
-html[data-theme="dark"][data-accent="mono"]  { --orange: #f1f1f4; }
-
-.accent-picker { position: relative; margin-left: 8px; }
-.accent-btn {
-  width: 38px; height: 38px; border-radius: 50%;
-  border: 1px solid var(--line); background: var(--surface); color: var(--text);
-  display: grid; place-items: center; cursor: pointer;
-}
-.accent-btn span {
-  width: 18px; height: 18px; border-radius: 50%; background: var(--orange);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-.accent-menu {
-  position: absolute; right: 0; top: calc(100% + 10px); z-index: 60;
-  display: none; grid-template-columns: repeat(3, 34px); gap: 10px;
-  padding: 14px; border-radius: 20px;
-  background: var(--surface); border: 1px solid var(--line);
-  box-shadow: 0 18px 40px rgba(0,0,0,.16);
-}
-.accent-menu.open { display: grid; }
-.accent-menu p { grid-column: 1 / -1; font-size: 12px; font-weight: 600; color: var(--muted); }
-.swatch {
-  width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer;
-  background: var(--c); outline: 2px solid transparent; outline-offset: 3px;
-  transition: transform .15s ease;
-}
-.swatch:hover { transform: scale(1.08); }
-.swatch.active { outline-color: var(--text); }

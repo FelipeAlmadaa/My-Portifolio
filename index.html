@@ -8,7 +8,6 @@
         var t = localStorage.getItem('flog_theme');
         if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', t);
-        document.documentElement.setAttribute('data-accent', localStorage.getItem('flog_accent') || 'orange');
       } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
     })();
   </script>
@@ -23,7 +22,7 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
     rel="stylesheet" />
   <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8f04c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='4 17 10 11 4 5'></polyline><line x1='12' y1='19' x2='20' y2='19'></line></svg>">
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='4 17 10 11 4 5'></polyline><line x1='12' y1='19' x2='20' y2='19'></line></svg>">
   <script src="./JS/translations.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
   <link rel="stylesheet" href="./CSS/dashboard.css" />
@@ -101,21 +100,6 @@
         <span class="lang-btn active" data-lang="en">EN</span>
         <span class="lang-btn" data-lang="pt">PT</span>
         <span class="lang-btn" data-lang="es">ES</span>
-      </div>
-      <div class="accent-picker">
-        <button class="accent-btn" id="accentBtn" type="button" aria-label="Accent color" aria-expanded="false"><span></span></button>
-        <div class="accent-menu" id="accentMenu">
-          <p>Color</p>
-          <button class="swatch" type="button" data-accent="orange" style="--c:#f7931e" title="Orange" aria-label="Orange"></button>
-          <button class="swatch" type="button" data-accent="blue" style="--c:#2f6bff" title="Blue" aria-label="Blue"></button>
-          <button class="swatch" type="button" data-accent="violet" style="--c:#7c3aed" title="Violet" aria-label="Violet"></button>
-          <button class="swatch" type="button" data-accent="green" style="--c:#16a34a" title="Green" aria-label="Green"></button>
-          <button class="swatch" type="button" data-accent="lime" style="--c:#84cc16" title="Lime" aria-label="Lime"></button>
-          <button class="swatch" type="button" data-accent="teal" style="--c:#0d9488" title="Teal" aria-label="Teal"></button>
-          <button class="swatch" type="button" data-accent="pink" style="--c:#e11d74" title="Pink" aria-label="Pink"></button>
-          <button class="swatch" type="button" data-accent="red" style="--c:#ef4444" title="Red" aria-label="Red"></button>
-          <button class="swatch" type="button" data-accent="mono" style="--c:#15151a" title="Black" aria-label="Black"></button>
-        </div>
       </div>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
         <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
