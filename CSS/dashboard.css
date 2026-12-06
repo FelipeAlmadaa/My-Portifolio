@@ -458,6 +458,44 @@ html[data-theme="dark"] .theme-toggle .ico-moon { display: none; }
 }
 
 @media (max-width: 800px) {
+  /* clean full-bleed look: no gradient strips */
+  body { background: var(--panel); padding: 0 0 24px; }
+  body::before { display: none; }
+  .topbar { margin: 0; padding: 14px 16px 4px; }
+  .pill-profile { color: var(--text); }
+  .pill-profile img { border-color: var(--line); }
+  .pill-mail { background: var(--surface); border: 1px solid var(--line); box-shadow: none; }
+  .app { box-shadow: none; border-radius: 0; background: transparent; }
+  .site-header { padding: 10px 0 12px; justify-content: flex-end; }
+  .header-status { width: 100%; justify-content: space-between; }
+  section { padding: 12px 0 36px; scroll-margin-top: 70px; }
+  .section-head { margin-bottom: 14px; }
+  .card, .skill-card, .about-copy, .ledger, .experience { padding: 22px; }
+  .dash-grid, .skill-grid, .work-grid { gap: 14px; }
+  .about-grid { gap: 14px; margin-bottom: 14px; }
+  .experience { margin-top: 14px; }
+  .about-lead { font-size: 18px; }
+  .hero-kicker { font-size: 13px; }
+  .hero-head { margin-bottom: 16px; gap: 12px; }
+  .marquee { margin: 0 0 28px; }
+
+  /* work cards: compact, description always visible (no hover on touch) */
+  .work-card { min-height: 0; }
+  .work-card:hover { transform: none; }
+  .work-card-face { padding: 20px 20px 6px; height: auto; }
+  .work-icon { margin-bottom: 12px; padding: 8px; }
+  .work-index { top: 24px; right: 56px; }
+  .work-card-face::after { top: 20px; right: 20px; }
+  .work-year { margin-top: 0; }
+  .work-card-hover {
+    position: static; opacity: 1; transform: none;
+    background: transparent; color: var(--text-2);
+    padding: 0 20px 20px; height: auto;
+  }
+  .work-hover-meta, .work-hover-title { display: none; }
+  .work-desc { color: var(--text-2); font-size: 13px; }
+  .work-cta { margin-top: 10px; }
+  html[data-theme="dark"] .work-card-hover { background: transparent; color: var(--text-2); }
   .contact { grid-template-columns: 1fr; }
   .contact-links { grid-column: 1; grid-row: auto; margin: 4px 0 28px; }
   body { padding: 12px 8px 24px; }
