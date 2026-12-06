@@ -124,10 +124,11 @@ strong { font-weight: 700; }
 }
 
 .sidebar {
-  position: sticky; top: 0; align-self: start;
-  height: 100vh; max-height: 100vh;
-  display: flex; flex-direction: column; align-items: center; gap: 10px;
-  padding: 26px 0 24px;
+  position: sticky; top: 50vh; transform: translateY(-50%); align-self: start;
+  justify-self: center; z-index: 30;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 8px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
 }
 .side-btn {
   width: 44px; height: 44px; border-radius: 50%;
@@ -218,7 +219,8 @@ section { padding: 20px 0 52px; scroll-margin-top: 90px; }
   background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px;
 }
 .section-title { font-size: clamp(28px, 3.4vw, 40px); font-weight: 600; letter-spacing: -0.03em; }
-.section-title em, .hero-title em, .contact-title em { font-style: normal; color: var(--muted); }
+.section-title em, .hero-title em { font-style: normal; color: inherit; }
+.contact-title em { font-style: normal; }
 
 /* ───────── Hero / dashboard ───────── */
 .hero { padding-top: 4px; }
@@ -343,26 +345,27 @@ section { padding: 20px 0 52px; scroll-margin-top: 90px; }
 /* ───────── Contact ───────── */
 .contact {
   margin-top: 10px;
+  display: grid; grid-template-columns: 1.3fr 1fr; column-gap: clamp(24px, 5vw, 80px); align-items: end;
   background: var(--card); color: var(--text);
   border-radius: var(--r-lg); padding: clamp(28px, 4vw, 56px);
   box-shadow: var(--shadow);
 }
-.contact-kicker { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-.contact-title { font-size: clamp(34px, 5vw, 64px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 20px; }
+.contact-kicker { grid-column: 1; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.contact-title { grid-column: 1; font-size: clamp(34px, 5vw, 64px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 20px; }
 .contact-title em { color: var(--orange); }
-.contact-email { display: inline-block; font-size: clamp(16px, 2vw, 22px); font-weight: 500; border-bottom: 1px solid var(--line); padding-bottom: 4px; margin-bottom: 28px; }
+.contact-email { grid-column: 1; justify-self: start; display: inline-block; font-size: clamp(16px, 2vw, 22px); font-weight: 500; border-bottom: 1px solid var(--line); padding-bottom: 4px; margin-bottom: 28px; }
 .contact-email:hover { border-color: var(--orange); }
-.contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
+.contact-links { grid-column: 2; grid-row: 1 / span 3; align-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
 .contact-link {
   display: inline-flex; align-items: center; gap: 10px;
-  height: 46px; padding: 0 18px 0 8px; border-radius: 999px;
+  height: 60px; padding: 0 20px 0 10px; border-radius: 999px; justify-content: flex-start;
   background: var(--panel); border: 1px solid var(--line);
   font-size: 12px; font-weight: 600; transition: .2s ease;
 }
-.contact-link-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--orange); display: grid; place-items: center; }
+.contact-link-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); color: var(--orange); display: grid; place-items: center; }
 .contact-link-icon svg { width: 16px; height: 16px; }
 .contact-link:hover { border-color: var(--orange); }
-.footer-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
+.footer-bar { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
 .footer-status { display: inline-flex; align-items: center; gap: 8px; }
 
 /* ───────── Dark theme ───────── */
@@ -454,6 +457,8 @@ html[data-theme="dark"] .theme-toggle .ico-moon { display: none; }
 }
 
 @media (max-width: 800px) {
+  .contact { grid-template-columns: 1fr; }
+  .contact-links { grid-column: 1; grid-row: auto; margin: 4px 0 28px; }
   body { padding: 12px 8px 24px; }
   .pill-mail span { display: none; }
   .pill-mail { padding: 0 12px; }
