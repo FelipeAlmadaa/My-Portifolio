@@ -2,10 +2,19 @@
 <html lang="en">
 
 <head>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('flog_theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+    })();
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Felipe Almada — QA Automation Engineer / SDET. Quality is not a phase, it's the whole build." />
+    content="Felipe Almada — Senior Fullstack Engineer &amp; QA Automation Engineer. Quality is not a phase, it's the whole build." />
   <title>FELIPE ALMADA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -93,6 +102,10 @@
         <span class="lang-btn" data-lang="pt">PT</span>
         <span class="lang-btn" data-lang="es">ES</span>
       </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
     </div>
   </header>
 
@@ -102,7 +115,7 @@
     <section class="hero">
       <div class="hero-head reveal">
         <div>
-          <p class="hero-kicker" data-i18n="hero_kicker">// QA AUTOMATION ENGINEER — SDET</p>
+          <p class="hero-kicker" data-i18n="hero_kicker">// SENIOR FULLSTACK ENGINEER · QA AUTOMATION</p>
           <h1 class="hero-title"><span data-i18n="dash_hi">Hi, I'm</span> Felipe Almada<span class="cursor-block">▮</span></h1>
         </div>
         <div class="hero-meta">
@@ -121,7 +134,7 @@
           <p class="hero-manifesto" data-i18n="hero_manifesto">
             Quality is the foundation of scalable and resilient software.
             <strong>6+ years</strong> engineering <strong>test automation</strong>,
-            <strong>CI/CD</strong> pipelines and <strong>backend systems</strong> teams
+            <strong>CI/CD</strong> pipelines and <strong>fullstack systems</strong> teams
             trust in production.
           </p>
           <a class="btn-dark hero-cv" href="./FILES/Felipe Almada - Resume.pdf" download="Felipe_Almada_CV" data-i18n="hero_cv">DOWNLOAD CV ↓</a>
@@ -144,7 +157,7 @@
           </div>
           <ul class="legend">
             <li><i class="dot dot-a"></i><span data-i18n="dash_qa">QA &amp; Automation</span>: 6</li>
-            <li><i class="dot dot-b"></i><span data-i18n="dash_web">Web &amp; Backend</span>: 6</li>
+            <li><i class="dot dot-b"></i><span data-i18n="dash_web">Web &amp; Fullstack</span>: 6</li>
             <li><i class="dot dot-c"></i><span data-i18n="dash_game">Game</span>: 1</li>
           </ul>
         </div>
@@ -156,7 +169,7 @@
             <a class="round-btn" href="#skills" aria-label="Skills">↗</a>
           </div>
           <div class="bar-row"><span>Test Automation</span><div class="bar"><i class="bar-purple" style="--w:92%"></i></div></div>
-          <div class="bar-row"><span>Backend · Python / Node</span><div class="bar"><i class="bar-red" style="--w:78%"></i></div></div>
+          <div class="bar-row"><span>Fullstack · Python / Node</span><div class="bar"><i class="bar-red" style="--w:78%"></i></div></div>
           <div class="bar-row"><span>CI/CD · DevOps</span><div class="bar"><i class="bar-cyan" style="--w:72%"></i></div></div>
           <div class="bar-row"><span>Performance · K6</span><div class="bar"><i class="bar-orange" style="--w:64%"></i></div></div>
         </div>
@@ -192,7 +205,7 @@
 
         <div class="about-copy">
           <p class="about-lead reveal" data-i18n="about_lead">
-            Senior Backend &amp; QA Engineer. I hold a degree in <strong>Science and Technology</strong>,
+            Senior Fullstack &amp; QA Engineer. I hold a degree in <strong>Science and Technology</strong>,
             I'm finishing <strong>Computer Engineering</strong> at UFMA, and I completed postgraduate degrees in
             <strong>Software Quality Management</strong> and <strong>DevOps</strong>.
           </p>
@@ -249,6 +262,43 @@
           <span class="ledger-title" data-i18n="ed_pg_dev">Postgrad · DevOps</span>
           <span class="ledger-place mono">POSTGRAD</span>
           <span class="ledger-date mono">2025—2026</span>
+        </div>
+      </div>
+
+      <!-- Experience timeline -->
+      <div class="experience reveal">
+        <h3 class="ledger-head" data-i18n="sec_exp">Experience</h3>
+        <div class="exp-row">
+          <span class="exp-dot"></span>
+          <div class="exp-main">
+            <div class="exp-top"><h4 class="exp-role" data-i18n="exp_1_role">QA Analyst / Automation Software Engineer</h4><span class="exp-date mono">08/2025 — 05/2026</span></div>
+            <p class="exp-company">Digisystem</p>
+            <p class="exp-desc" data-i18n="exp_1_desc">Led QA and automation on the Rally Project. Python automation cut manual testing by 50% and post-release issues by 35%.</p>
+          </div>
+        </div>
+        <div class="exp-row">
+          <span class="exp-dot"></span>
+          <div class="exp-main">
+            <div class="exp-top"><h4 class="exp-role" data-i18n="exp_2_role">Senior Fullstack Software Engineer</h4><span class="exp-date mono">04/2023 — 03/2025</span></div>
+            <p class="exp-company">Equatorial Energia</p>
+            <p class="exp-desc" data-i18n="exp_2_desc">CRONOS / ADMS project: built the ATC contingency system and PROINC with VB.NET, Python and SQL, cutting downtime by 45%.</p>
+          </div>
+        </div>
+        <div class="exp-row">
+          <span class="exp-dot"></span>
+          <div class="exp-main">
+            <div class="exp-top"><h4 class="exp-role" data-i18n="exp_3_role">Frontend Software Engineer / QA Analyst</h4><span class="exp-date mono">02/2019 — 02/2020</span></div>
+            <p class="exp-company">Saúde Mais</p>
+            <p class="exp-desc" data-i18n="exp_3_desc">Ran 15+ test cases per cycle and supported automation with Python and JavaScript.</p>
+          </div>
+        </div>
+        <div class="exp-row">
+          <span class="exp-dot"></span>
+          <div class="exp-main">
+            <div class="exp-top"><h4 class="exp-role" data-i18n="exp_4_role">Web Developer</h4><span class="exp-date mono">06/2017 — 02/2019</span></div>
+            <p class="exp-company">Vale S.A</p>
+            <p class="exp-desc" data-i18n="exp_4_desc">Built internal web apps, improving front-end responsiveness and backend integration.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -320,7 +370,7 @@
                 <line x1="6" y1="18" x2="6.01" y2="18"></line>
               </svg>
             </span>
-            <h3 class="skill-name">Backend</h3>
+            <h3 class="skill-name">Fullstack</h3>
           </div>
           <div class="skill-chips">
             <span>Django</span><span>Node.js</span><span>REST</span><span>Scalable API Design</span>

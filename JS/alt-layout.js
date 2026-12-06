@@ -133,6 +133,16 @@
   updateActiveSection();
   window.addEventListener('scroll', updateActiveSection, { passive: true });
 
+  /* --- Light / dark theme --- */
+  const themeToggle = document.getElementById('themeToggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('flog_theme', next); } catch (e) {}
+    });
+  }
+
   /* --- Scroll progress bar --- */
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const progress = document.createElement('div');
